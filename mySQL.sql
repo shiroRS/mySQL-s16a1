@@ -70,6 +70,10 @@ FROM cliente AS c
 INNER JOIN pedidos AS p ON c.id = p.id_cliente 
 GROUP BY c.id, c.nome;
 
+create index idx_email on cliente(emial);
+
+explain select * from cliente where email='ana.silva@email.com';
+
     
 
 
